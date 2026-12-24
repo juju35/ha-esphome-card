@@ -5,7 +5,7 @@ import { ICONS } from "./core.js";
 import { collectDevices, curveOf, esphomeDevices, followJobs, presenceOf, signalBars, WEAK_SIGNAL } from "./esphome-devices.js";
 import { DAY, ensureEntries, ensureHistory, store } from "./esphome-store.js";
 import { esc, fmtLang, navigate, num, plural, svgIcon, t } from "./helpers.js";
-import { groundTile, sceneSvg, wallColour } from "./scene.js";
+import { sceneStyle, sceneSvg } from "./scene.js";
 import { inDialog, morph, watchOutside } from "./shadow-dom-patching.js";
 import { BANNER_STYLE, COMMON_STYLE, FULL_STYLE, textWidth } from "./styles.js";
 
@@ -334,19 +334,26 @@ export class EsphomeCard extends HTMLElement {
   _header() {
     if (this._config.illustration === false) return `<div class="header">${this._titleBlock()}${this._zoomButton("plain")}</div>`;
     const night = this._night();
-    const g = this._groups;
-    const scene = g.running.length ? "upd" : g.offline.length ? "off" : "ok";
     return `<div class="banner${night ? " night" : ""}">
-      <div class="scene-box">${sceneSvg(scene, night)}</div>
+      <div class="scene-box"><div class="scene-art"></div>${sceneSvg(this._scene(), night, this._sceneInfo())}</div>
       <div class="strip"></div>
       <div class="head">${this._titleBlock()}</div>${this._zoomButton(night ? "on-night" : "")}
     </div>`;
   }
 
-  // The banner's colours that depend on the night, set apart: the ground is an image, too long for each render.
+  _scene() {
+    return this._groups.running.length ? "upd" : this._groups.offline.length ? "off" : "ok";
+  }
+
+  // What the scene tells: the figure of its little display, and how far the updates are when it is known.
+  _sceneInfo() {
+    const { jobs, running, offline } = this._groups;
+    if (running.length) return { count: `${this._num(jobs.length - running.length)}/${this._num(jobs.length)}`, percent: this._progress().pct ?? null };
+    return { count: this._num(offline.length || this._infos.filter((i) => i.status !== "unknown").length) };
+  }
+
   _bannerStyle() {
-    const night = this._night();
-    return `${BANNER_STYLE}  .banner { --wall: ${wallColour(night)}; --ground: ${groundTile(night)}; }`;
+    return this._config.illustration === false ? BANNER_STYLE : `${BANNER_STYLE}${sceneStyle(this._scene(), this._night())}`;
   }
 
   _square(i, badge = "") {

@@ -5,7 +5,7 @@ import { load } from "./load.mjs";
 
 const mc = load([
   "esphomeDevices", "deviceInfo", "collectDevices", "goneSince", "presenceOf", "curveOf", "signalBars", "trackJobs", "ensureEntries", "ensureHistory",
-  "store", "plural", "STRINGS", "ICONS", "dimColour", "sceneSvg", "ASK_ALL", "EsphomeCard", "EsphomeMiniCard", "EsphomeCardEditor", "EsphomeMiniCardEditor", "history",
+  "store", "plural", "STRINGS", "ICONS", "nightColour", "sceneSvg", "sceneStyle", "ASK_ALL", "EsphomeCard", "EsphomeMiniCard", "EsphomeCardEditor", "EsphomeMiniCardEditor", "history",
 ]);
 const MIN = 60000;
 const plain = (x) => JSON.parse(JSON.stringify(x));
@@ -266,13 +266,28 @@ test("no device at all", () => {
 });
 
 test("the scene: three states by day and by night, no id, no text to translate", () => {
-  const all = ["off", "upd", "ok"].flatMap((s) => [mc.sceneSvg(s, false), mc.sceneSvg(s, true)]);
+  const all = ["off", "upd", "ok"].flatMap((s) => [mc.sceneSvg(s, false, { count: "14" }), mc.sceneSvg(s, true, { count: "14", percent: 40 })]);
   assert.equal(new Set(all).size, 6);
   for (const s of all) {
     assert.doesNotMatch(s, / id="|NaN|undefined/);
-    assert.deepEqual([...s.matchAll(/<text[^>]*>([^<]+)/g)].map((m) => m[1]).filter((x) => !["ESP32", "Wi-Fi · BLE", "OTA"].includes(x)), []);
+    assert.deepEqual([...s.matchAll(/<text[^>]*>([^<]+)/g)].map((m) => m[1]).filter((x) => !["OTA", "14", "40 %"].includes(x)), []);
   }
-  assert.equal(mc.dimColour("#ffffff", 1, 0), "#ffffff");
+});
+
+test("the images of the scene: well-formed, darker by night, with the gradients they use", () => {
+  for (const s of ["off", "upd", "ok"])
+    for (const night of [false, true]) {
+      const images = [...mc.sceneStyle(s, night).matchAll(/url\("data:image\/svg\+xml,([^"]+)"\)/g)].map((m) => decodeURIComponent(m[1]));
+      assert.equal(images.length, 3);
+      for (const svg of images) {
+        assert.doesNotMatch(svg, /undefined|NaN|\[object/);
+        const ids = new Set([...svg.matchAll(/ id='(\w+)'/g)].map((m) => m[1]));
+        for (const [, id] of svg.matchAll(/url\(#(\w+)\)/g)) assert.ok(ids.has(id), id);
+        assert.equal((svg.match(/<g[ >]/g) || []).length, (svg.match(/<\/g>/g) || []).length);
+      }
+    }
+  assert.notEqual(mc.sceneStyle("off", false), mc.sceneStyle("off", true));
+  assert.equal(mc.nightColour("#ffffff", true), "#363b4a");
 });
 
 test("every language has every text, with the same placeholders", () => {

@@ -7,6 +7,7 @@ import "./helpers.js";
 import "./esphome-store.js";
 import "./esphome-devices.js";
 import "./shadow-dom-patching.js";
+import "./scene-art.js";
 import "./scene.js";
 import "./styles.js";
 import "./full-card.js";

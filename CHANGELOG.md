@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 - 2026-12-24
+
+### Features
+
+- The header is drawn anew: a pegboard with its tools, reels and drawers of parts, a detailed ESP32 board, a laptop with code on its screen, by day and by night
+- The little display of the header gives the figures: devices online, devices offline or updates done; the laptop shows how far the updates are
+
+### Fixes
+
+- On narrow cards, the board stays whole beside the title
+
 ## 1.0.0 - 2026-12-24
 
 ### Features
