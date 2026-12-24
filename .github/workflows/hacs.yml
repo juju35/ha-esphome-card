@@ -33,7 +33,19 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
+      # The built card is only in the releases (dist/ is not committed): before the first one HACS finds no card and
+      # fails, and Release, which waits for this check, could never publish it. Any answer but "none" stops here.
+      - name: Look for a first release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          COUNT="$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=1" --jq length)"
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          if [ "$COUNT" = 0 ]; then echo "::notice::No release yet: the HACS validation starts with the first one"; fi
+
       - name: HACS validation
+        if: steps.release.outputs.count != '0'
         uses: hacs/action@1ebf01c408f29afcb6406bd431bc98fd8cbb15aa # main
         with:
           category: plugin
