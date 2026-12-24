@@ -46,7 +46,7 @@ It is built on top of Home Assistant's [ESPHome integration](https://www.home-as
 - **Devices without a problem**: a row of icons, violet for the devices in deep sleep; the arrow unfolds them with their room, their signal and how long they have been running
 - Click a device for its detail, in a popup at the top of the card: its last 24 hours, its signal, board, ESPHome version, uptime and address, with buttons to restart it (after a confirmation), install its update, open its web page or its device page
 - Pictures chosen from what each device measures or drives (plug, blind, CO₂ sensor, LED strip…), or yours with `icons`
-- The header follows the state: red LED and crossed Wi-Fi when a device is offline, an update sent from the laptop, a curve on the little display when all is well
+- The header follows the state: red LED and crossed Wi-Fi when a device is offline, an update sent from the laptop, and on the little display the devices offline, the updates done or the devices online
 - `illustration: false` for a classic header with a round icon
 
 ### ESPHome Mini Card

@@ -51,13 +51,13 @@ export const PILL_STYLE = `
 // down to a 10 px printed circuit board edge to edge. The scene is anchored to the right edge: a narrower card shows
 // less of it (the laptop first, then the soldering iron go), and none under 236 px.
 export const BANNER_STYLE = `
-  .banner { position: relative; height: 90px; overflow: hidden; --strip-h: 10px; --scene-w: 258px; --shift: 0px;
-            --sky-text: #10273b; --sky-muted: #33495c; background: var(--wall); }
+  .banner { position: relative; height: 90px; overflow: hidden; --strip-h: 10px; --scene-w: 264px; --shift: 0px;
+            --sky-text: #10273b; --sky-muted: #33495c; }
   .banner.night { --sky-text: #ffffff; --sky-muted: #d5dde6; }
   .banner .scene-box { position: absolute; right: 0; top: 0; height: 80px; width: var(--scene-w); overflow: hidden;
                        -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 0px)); mask-image: linear-gradient(90deg, transparent, #000 var(--fade, 0px)); }
-  .banner .scene { position: absolute; right: calc(-1 * var(--shift)); top: 0; width: 520px; height: 80px; font-family: Roboto, Arial, sans-serif; }
-  .strip { position: absolute; left: 0; right: 0; bottom: 0; height: var(--strip-h); background: var(--ground) right 0 top 0 / 52px 10px repeat-x; }
+  .banner .scene-art, .banner .scene { position: absolute; right: calc(-1 * var(--shift)); top: 0; width: 520px; height: 80px; }
+  .strip { position: absolute; left: 0; right: 0; bottom: 0; height: var(--strip-h); }
   /* Data running along the board. */
   .strip::after { content: ""; position: absolute; left: 0; top: 3px; width: 6px; height: 2px; border-radius: 1px; background: #fff3c0; opacity: .85;
                   box-shadow: 104px 0 #fff3c0, 208px 0 #fff3c0, 312px 0 #fff3c0, 416px 0 #fff3c0, 520px 0 #fff3c0, 624px 0 #fff3c0; animation: eh-run 3s linear infinite; }
@@ -82,9 +82,9 @@ ${PILL_STYLE}  .titles.below .trow { display: contents; }
   .stats { display: flex; flex-wrap: wrap; max-height: 32px; overflow: hidden; margin-left: -10px; font-size: 12px; line-height: 16px; color: var(--sky-muted); }
   .stats span { white-space: nowrap; }
   .stats span::before { content: "·"; display: inline-block; width: 10px; text-align: center; }
-  @container (max-width: 459px) { .banner { --scene-w: 190px; --fade: 12px; } }
-  @container (max-width: 399px) { .banner { --scene-w: 146px; --shift: 38px; } }
-  @container (max-width: 319px) { .banner { --scene-w: 96px; --shift: 88px; } }
+  @container (max-width: 459px) { .banner { --scene-w: 188px; --fade: 12px; } }
+  @container (max-width: 399px) { .banner { --scene-w: 126px; --shift: 70px; } }
+  @container (max-width: 319px) { .banner { --scene-w: 96px; --shift: 72px; } }
   @container (max-width: 279px) { .banner .scene-box { display: none; } .banner { --scene-w: 0px; } .banner:has(> .zoom) { --scene-w: 30px; } }
 
   /* ── Animations (each one a divisor of 6 s) ── */
