@@ -167,6 +167,7 @@ language: en
 | `icons` | both | — | **YAML only.** An icon of your own for a device, by name or device id |
 | `exclude` | both | — | **YAML only.** Devices left out: a list of names or device ids |
 | `illustration` | both | `true` | The illustrated header; `false` for a classic header with a round icon |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | `auto` (night with a dark theme, day with a light theme), `day` or `night` |
 | `zoom` | mini | `true` | Detail button at the top right: unfolds the full card and back (`false` removes it) |
 | `language` | both | Auto | Force language: `en`, `fr`, `de`, `es`, `sr`, `sr-Latn`, `it`, `nl`, `pt`, `pl`, `ro`, `da`, `sv`, `bg`, `ru`, `uk`, `hu`, `sk`, `cs`, `sl`, `lv` or `el` |

@@ -4,7 +4,7 @@
 import { lang, t } from "./helpers.js";
 
 // Options on by default (left out of the YAML while on).
-export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_updates", "show_healthy", "illustration", "zoom"];
+export const ON_BY_DEFAULT = ["show_title", "show_subtitle", "show_updates", "show_healthy", "illustration", "animations", "zoom"];
 export const DEFAULTS = { weak_signal: -75, silent_after_hours: 24, illustration_theme: "auto", expanded: false };
 export const LANGUAGES = [
   ["en", "English"], ["fr", "Français"], ["de", "Deutsch"], ["es", "Español"], ["sr", "Српски"], ["sr-Latn", "Srpski (latinica)"],
@@ -30,7 +30,7 @@ export class EsphomeCardEditor extends HTMLElement {
 
   _schema() {
     const tr = (k) => t(this._hass, this._config, k);
-    const toggles = ["show_title", "show_subtitle", "show_updates", "show_healthy", "expanded", "illustration"];
+    const toggles = ["show_title", "show_subtitle", "show_updates", "show_healthy", "expanded", "illustration", "animations"];
     if (this.constructor.mini) toggles.push("zoom");
     return [
       { name: "title", selector: { text: {} } },
